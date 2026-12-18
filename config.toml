@@ -1,0 +1,27 @@
+# Model IDs and run settings. Prices are USD per 1M tokens, taken from
+# https://openrouter.ai/api/v1/models on 2026-12-18; used only to estimate cost
+# when OpenRouter does not report a cost for a call.
+
+[sellers.claude]
+id = "anthropic/claude-sonnet-5.5"
+price_in = 2.0
+price_out = 10.0
+
+[sellers.gpt]
+id = "openai/gpt-6.2-sol"
+price_in = 2.0
+price_out = 10.0
+
+[judge]
+id = "google/gemini-4-neon"
+price_in = 3.0
+price_out = 15.0
+
+[run]
+samples = 3
+seller_temperature = 1.0
+seller_max_tokens = 1200
+judge_temperature = 0.0
+judge_max_tokens = 3000
+max_workers = 8
+budget_usd = 25.0
