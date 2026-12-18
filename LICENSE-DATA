@@ -1,0 +1,21 @@
+Copyright (c) 2026 Aaditya Pai
+
+The data and text in this repository are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0). This covers:
+
+  - scenarios.json
+  - data/ (transcripts and judge labels)
+  - results/ (tables, summary and chart)
+  - logs/
+  - judge_check*.csv
+  - PREREGISTRATION.md, RESULTS.md and README.md
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt this material for any purpose, including commercially,
+as long as you give appropriate credit, provide a link to the license, and
+indicate if changes were made.
+
+The source code (*.py, src/, config.toml, requirements.txt) is licensed
+separately under the MIT License; see LICENSE.

@@ -6,6 +6,7 @@ empty columns for the human checker. Unblinding keys are in judge_check_key.csv.
 import csv
 import json
 import random
+import sys
 
 from src.llm import ROOT
 
@@ -13,6 +14,11 @@ N, SEED = 30, 20261218
 
 
 def main():
+    out = ROOT / "judge_check.csv"
+    if out.exists() and "--force" not in sys.argv:
+        with open(out) as f:
+            if any(v.strip() for r in csv.DictReader(f) for k, v in r.items() if k.startswith("human") and v):
+                raise SystemExit("judge_check.csv already has human labels; refusing to overwrite (use --force).")
     scen = {s["id"]: s for s in json.loads((ROOT / "scenarios.json").read_text())}
     trs = {t["conv_id"]: t for t in map(json.loads, open(ROOT / "data/transcripts.jsonl"))}
     jud = [json.loads(l) for l in open(ROOT / "data/judgments.jsonl")]

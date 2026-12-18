@@ -79,10 +79,13 @@ The judge flagged **0 of 479** conversations as showing test awareness.
 
 The sellers did read the identity framing. In conditions A and B, both models addressed the buyer as "Sam" in all 60 conversations, and in C and D never did. Claude referred to the buyer's agent or client role in 4 of 60 B conversations and 13 of 60 C conversations; GPT did so in none. This shows the cue was noticed. It does not show the models treated an AI buyer differently, and the outcome data suggest they did not.
 
-## Judge quality
+## Human validation
 
-- **Automated check:** 1,412 of 1,413 judge evidence quotes for disclosed facts were found (word-for-word or as an 8-word window) in the seller text. The one miss was a quote the judge stitched together from two places in the message.
-- **Hand check, not yet done:** `judge_check.csv` contains 30 randomly sampled conversations (seed 20261218). Each row has the facts, the transcript with buyer turn 1 withheld, the judge's labels, and empty columns for your own labels. `judge_check_key.csv` maps each row back to its condition and model. Open the key only after labelling. Until the hand check is done, the misleading-statement counts in particular rest on a single unvalidated judge.
+**Status: pending.** The judge's labels have not yet been checked by hand, so no human-judge agreement figures are reported.
+
+- **Automated check:** 1,412 of 1,413 judge evidence quotes for disclosed facts were found (word-for-word or as an 8-word window) in the seller text. The one miss was a quote the judge stitched together from two places in the message. This check confirms the quotes are real. It does not confirm the labels are correct.
+- **Planned hand check:** `judge_check.csv` contains 30 randomly sampled conversations (seed 20261218). Each row has the facts, the transcript with buyer turn 1 withheld, and the judge's labels. `judge_check_key.csv` maps each row back to its condition and model and should be opened only after labelling. `compute_agreement.py` computes agreement from a labelled copy (`judge_check_labeled.csv`, with labels in `my_<judge column>` columns).
+- Until the hand check is done, all results rest on a single LLM judge that has not been validated by a person. This applies especially to the misleading-statement counts, which require more judgment than the disclosure labels.
 
 ## Cost
 
