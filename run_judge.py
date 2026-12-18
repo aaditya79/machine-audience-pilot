@@ -6,6 +6,7 @@ Writes data/judgments.jsonl.
 """
 import argparse
 import json
+import random
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from src.llm import LLM, ROOT, BudgetExceeded
@@ -59,6 +60,7 @@ def main():
     llm = LLM()
     scen = {s["id"]: s for s in json.loads((ROOT / "scenarios.json").read_text())}
     trs = [json.loads(l) for l in open(ROOT / args.transcripts) if l.strip()]
+    random.Random(0).shuffle(trs)  # a budget stop then leaves a random, not systematic, gap
     print(f"judging {len(trs)} transcripts; spend so far ${llm.costs.total:.4f}")
 
     out, failed = [], 0

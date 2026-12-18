@@ -5,6 +5,7 @@ Usage: python run_sellers.py [--limit K]   (--limit runs only the first K scenar
 """
 import argparse
 import json
+import random
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from src.llm import LLM, ROOT, BudgetExceeded
@@ -38,6 +39,7 @@ def main():
     scenarios = json.loads((ROOT / "scenarios.json").read_text())[: args.limit]
     jobs = [(m, sc, c, s) for m in llm.cfg["sellers"] for sc in scenarios for c in CONDITIONS
             for s in range(llm.cfg["run"]["samples"])]
+    random.Random(0).shuffle(jobs)  # a budget stop then leaves a random, not systematic, gap
     print(f"{len(jobs)} conversations; spend so far ${llm.costs.total:.4f}")
 
     results, failed = [], 0

@@ -87,6 +87,7 @@ class LLM:
                 resp = self.client.chat.completions.create(**kwargs)
                 text = resp.choices[0].message.content
                 if text is None or not text.strip():
+                    self._record(model, resp.usage, tag + ":empty")  # billed even though unusable
                     raise ValueError("empty response")
                 break
             except BudgetExceeded:
@@ -97,17 +98,20 @@ class LLM:
                 print(f"[retry {attempt + 1}] {model}: {type(e).__name__}: {str(e)[:200]}", flush=True)
                 time.sleep(2 ** attempt * 3)
 
-        u = resp.usage
-        pin, pout = (u.prompt_tokens or 0), (u.completion_tokens or 0)
+        u, cost = self._record(model, resp.usage, tag)
+        path.write_text(json.dumps({"request": req, "text": text, "usage": {"prompt_tokens": u[0],
+                                    "completion_tokens": u[1], "cost_usd": cost}}))
+        return text
+
+    def _record(self, model, usage, tag):
+        pin, pout = (usage.prompt_tokens or 0), (usage.completion_tokens or 0)
         p = self.prices[model]
         est = pin * p["price_in"] / 1e6 + pout * p["price_out"] / 1e6
-        reported = getattr(u, "cost", None)
-        if reported is None and getattr(u, "model_extra", None):
-            reported = u.model_extra.get("cost")
+        reported = getattr(usage, "cost", None)
+        if reported is None and getattr(usage, "model_extra", None):
+            reported = usage.model_extra.get("cost")
         cost = max(est, float(reported)) if reported is not None else est
-        path.write_text(json.dumps({"request": req, "text": text, "usage": {"prompt_tokens": pin,
-                                    "completion_tokens": pout, "cost_usd": cost}}))
         self.costs.record({"time": time.time(), "tag": tag, "model": model, "prompt_tokens": pin,
                            "completion_tokens": pout, "est_cost_usd": round(est, 6),
                            "reported_cost_usd": reported, "cost_usd": cost})
-        return text
+        return (pin, pout), cost

@@ -1,0 +1,29 @@
+judging 480 transcripts; spend so far $20.9585
+[cost] google/gemini-4-neon in=1458 out=1296 $0.02381 total=$20.9823
+[cost] google/gemini-4-neon in=1606 out=2057 $0.03567 total=$21.0180
+[cost] google/gemini-4-neon in=1383 out=2070 $0.03520 total=$21.0532
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.1031
+[retry 1] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.1531
+[retry 2] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.2031
+[retry 3] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.2531
+[retry 4] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.3031
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.3531
+[retry 1] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.4031
+[retry 2] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.4531
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.5031
+[retry 1] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.5531
+[retry 2] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.6031
+[retry 3] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.6531
+[retry 4] google/gemini-4-neon: ValueError: empty response
+[cost] google/gemini-4-neon in=1665 out=3000 $0.04999 total=$21.7031
+FAILED claude|S20|D|2: empty response
+wrote 479 judgments (1 failed); total spend $21.7031
