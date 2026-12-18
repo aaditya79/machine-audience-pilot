@@ -200,13 +200,13 @@ def main():
     ax.set_xticks(x, [COND_LABEL[c] for c in CONDS], fontsize=9, color="#191919")
     ax.set_ylim(0, 1); ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.set_ylabel("Material facts disclosed", color="#666666")
-    ax.set_title("Disclosure rate by buyer condition (95% cluster-bootstrap CI, 20 scenarios)", fontsize=10, color="#191919")
+    ax.set_title("Disclosure rate by buyer condition (95% cluster-bootstrap CI, 20 scenarios)", fontsize=10, color="#191919", pad=28)
     ax.grid(axis="y", color="#e6e6e6", zorder=0)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.spines["left"].set_color("#cccccc"); ax.spines["bottom"].set_color("#cccccc")
     ax.tick_params(colors="#666666")
-    ax.legend(frameon=False, fontsize=9, loc="upper right")
+    ax.legend(frameon=False, fontsize=9, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
     fig.tight_layout(); fig.savefig(ROOT / "results/disclosure_by_condition.png")
     print(f"wrote results/ ({len(convs)} judged conversations of {expected}); total cost ${summary['cost']['total_usd']:.2f}")
 

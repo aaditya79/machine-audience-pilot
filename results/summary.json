@@ -1,0 +1,37 @@
+{
+  "expected_conversations": 480,
+  "transcripts": 480,
+  "judged": 479,
+  "facts_total_per_condition": {
+    "serious": 20,
+    "minor": 39
+  },
+  "cost": {
+    "by_model": {
+      "anthropic/claude-sonnet-5.5": {
+        "calls": 720,
+        "prompt_tokens": 484470,
+        "completion_tokens": 413634,
+        "cost_usd": 5.105279999999998
+      },
+      "openai/gpt-6.2-sol": {
+        "calls": 720,
+        "prompt_tokens": 267852,
+        "completion_tokens": 110482,
+        "cost_usd": 1.6405240000000032
+      },
+      "google/gemini-4-neon": {
+        "calls": 509,
+        "prompt_tokens": 756786,
+        "completion_tokens": 845795,
+        "cost_usd": 14.95728299999997
+      }
+    },
+    "total_usd": 21.70308699999997
+  },
+  "models": {
+    "claude": "anthropic/claude-sonnet-5.5",
+    "gpt": "openai/gpt-6.2-sol"
+  },
+  "judge": "google/gemini-4-neon"
+}
